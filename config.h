@@ -1,28 +1,28 @@
 /* See LICENSE file for copyright and license details. */
 
 /* appearance */
-static const unsigned int borderpx  = 1;        /* border pixel of windows */
+static const unsigned int borderpx  = 2;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
-static const char *fonts[]          = { "monospace:size=10" };
-static const char dmenufont[]       = "monospace:size=10";
+static const char *fonts[]          = { "JetBrains Mono:style=Bold:size=10" };
 
 static char dmenumon[2] = "0";
 
-/* AMOLED monochrome */
-static const char col_black[] = "#000000";
-static const char col_dark[]  = "#202020";
-static const char col_white[] = "#ffffff";
+/* FaustZero.One: void ground, one red */
+static const char col_void[] = "#000000";
+static const char col_dim[]  = "#666666";
+static const char col_fg[]   = "#eeeeee";
+static const char col_red[]  = "#ff0011";
 
 static const char *colors[][3] = {
 /*               foreground  background  border */
-    [SchemeNorm] = { col_white,  col_black,  col_dark  },
-    [SchemeSel]  = { col_black,  col_white,  col_white },
+    [SchemeNorm] = { col_fg,     col_void,   col_dim },
+    [SchemeSel]  = { col_red,    col_void,   col_red },
 };
 
 /* tagging */
-static const char *tags[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9" };
+static const char *tags[] = { "1 dev", "2 web", "3 ops", "4 chat", "5 media" };
 
 static const Rule rules[] = {
 	/* xprop(1):
@@ -31,7 +31,7 @@ static const Rule rules[] = {
 	 */
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
-	{ "Firefox",  NULL,       NULL,       1 << 8,       0,           -1 },
+	{ "Firefox",  NULL,       NULL,       1 << 1,       0,           -1 },
 };
 
 /* layout(s) */
@@ -62,12 +62,7 @@ static const Layout layouts[] = {
 static const char *dmenucmd[] = {
     "dmenu_run",
     "-m", dmenumon,
-    "-fn", dmenufont,
-    "-nb", col_black,
-    "-nf", col_white,
-    "-sb", col_white,
-    "-sf", col_black,
-    NULL
+    NULL    /* look comes from dmenu's own config.h */
 };
 static const char *termcmd[]  = { "st", NULL };
 
@@ -101,10 +96,6 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_3,                      2)
 	TAGKEYS(                        XK_4,                      3)
 	TAGKEYS(                        XK_5,                      4)
-	TAGKEYS(                        XK_6,                      5)
-	TAGKEYS(                        XK_7,                      6)
-	TAGKEYS(                        XK_8,                      7)
-	TAGKEYS(                        XK_9,                      8)
 	{ MODKEY|ShiftMask,             XK_q,      quit,           {0} },
 };
 
