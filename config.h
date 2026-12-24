@@ -18,7 +18,7 @@ static const char col_red[]  = "#ff0011";
 static const char *colors[][3] = {
 /*               foreground  background  border */
     [SchemeNorm] = { col_fg,     col_void,   col_dim },
-    [SchemeSel]  = { col_red,    col_void,   col_red },
+    [SchemeSel]  = { col_void,   col_red,    col_red },
 };
 
 /* tagging */
