@@ -2,6 +2,48 @@ dwm - dynamic window manager
 ============================
 dwm is an extremely fast, small, and dynamic window manager for X.
 
+This is a build by @faustzero1 (https://faustzero.one): upstream dwm 6.8
+(up to commit ab7a337) with the FaustZero.One look. The previous AMOLED
+monochrome config is kept on the "legacy" branch.
+
+
+Changes from upstream
+---------------------
+Look (config.h):
+- black background, one red accent (#ff0011) for the active tag and border
+- JetBrains Mono Bold, 2px borders
+- 5 named tags instead of 9: dev, web, ops, chat, media
+
+Behaviour (config.h):
+- Mod is Super instead of Alt
+- the Firefox tag rule is removed, windows open on the current tag
+- dmenu gets no font or colour flags, it uses its own config.h
+- screenshot keys, saved to ~/Pictures/Brief (create it first) and copied to
+  the clipboard:
+
+    Print      full screen
+    Super+s    drag an area or click a window, Esc cancels
+
+Code (dwm.c):
+- the window title in the bar always uses the normal colours, so only the
+  active tag is red
+
+Build:
+- config.mk: X11 paths set for Linux (/usr/include/X11, /usr/lib/X11)
+- config.h is tracked, config.def.h stays as upstream ships it
+
+Not changed: the other key bindings (keys 6-9 went with their tags) and the
+rest of dwm.c.
+
+For the full history: git log --author=faustzero
+
+
+Runtime dependencies
+--------------------
+- st and dmenu
+- JetBrains Mono
+- scrot and xclip, for the screenshot keys
+
 
 Requirements
 ------------
