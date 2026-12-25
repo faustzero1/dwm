@@ -65,11 +65,15 @@ static const char *dmenucmd[] = {
     NULL    /* look comes from dmenu's own config.h */
 };
 static const char *termcmd[]  = { "st", NULL };
+/* save to ~/Pictures/Brief and copy to clipboard */
+#define SHOT(opts) SHCMD("exec scrot " opts " -F ~/Pictures/Brief/%F_%H%M%S.png -e 'xclip -selection clipboard -t image/png \"$f\"'")
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = termcmd } },
+	{ 0,                            XK_Print,  spawn,          SHOT("") },
+	{ MODKEY,                       XK_s,      spawn,          SHOT("-s -i") },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
