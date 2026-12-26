@@ -10,9 +10,9 @@ static const char *fonts[]          = { "JetBrains Mono:style=Bold:size=10" };
 static char dmenumon[2] = "0";
 
 /* FaustZero.One: void ground, one red */
-static const char col_void[] = "#000000";
-static const char col_dim[]  = "#666666";
-static const char col_fg[]   = "#eeeeee";
+static const char col_void[] = "#0a0a0a";
+static const char col_dim[]  = "#6b6761";
+static const char col_fg[]   = "#e8e6e1";
 static const char col_red[]  = "#ff0011";
 
 static const char *colors[][3] = {
