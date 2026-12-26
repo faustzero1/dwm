@@ -10,7 +10,9 @@ monochrome config is kept on the "legacy" branch.
 Changes from upstream
 ---------------------
 Look (config.h):
-- black background, one red accent (#ff0011) for the active tag and border
+- near-black background (#0a0a0a), warm grey text (#e8e6e1), same palette as
+  https://faustzero.one
+- one red accent (#ff0011) for the active tag and border
 - JetBrains Mono Bold, 2px borders
 - 5 named tags instead of 9: dev, web, ops, chat, media
 
